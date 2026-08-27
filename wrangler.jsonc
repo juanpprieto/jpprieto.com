@@ -1,0 +1,22 @@
+{
+  // Worker lives in the jp@calltheguys.co Cloudflare account — the account that
+  // holds the jpprieto.com zone. Custom domains require Worker + zone in one account.
+  "name": "jpprieto-com",
+  "account_id": "dfb42f13aa5410d89a963bd9fc70be70",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-08-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    // Without this, assets are served before the Worker runs and the
+    // www -> apex redirect never executes.
+    "run_worker_first": true
+  },
+  // Custom domains: wrangler creates the explicit DNS records on deploy.
+  // DNS rules for this zone: ADD records only. Never touch the wildcard
+  // *.jpprieto.com -> 192.168.50.99 (DNS only) — the homelab depends on it.
+  "routes": [
+    { "pattern": "jpprieto.com", "custom_domain": true },
+    { "pattern": "www.jpprieto.com", "custom_domain": true }
+  ]
+}
